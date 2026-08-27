@@ -27,6 +27,7 @@ import {
   flushLoader,
   renderLoader,
   setFullscreenNoLyricsState,
+  updateTranslationSource,
 } from "@modules/ui/dom";
 import { lyricsElementAdded, mainView } from "@modules/ui/mainLyricsView";
 import { disableNativeLyricsFocus } from "@modules/ui/nativeLyricsFocus";
@@ -297,6 +298,7 @@ async function processBatchTranslationsAndRomanizations(
   // 1. Identify what needs to be translated/romanized
   lyrics.forEach((item, index) => {
     if (item.isInstrumental) return;
+    if (item.words === t("lyrics_notFound")) return;
 
     const lineData = linesData[index];
     const lyricElement = lineData.lyricElement;
@@ -429,6 +431,12 @@ async function processBatchTranslationsAndRomanizations(
         });
         if (isStale()) return;
 
+        if (response.translationSource) {
+          updateTranslationSource(response.translationSource);
+        } else if (response.translationError) {
+          updateTranslationSource("error");
+        }
+
         if (!sourceLanguage && response.detectedLanguage) {
           sourceLanguage = response.detectedLanguage;
           updateLyricLanguage(sourceLanguage);
@@ -438,11 +446,14 @@ async function processBatchTranslationsAndRomanizations(
         response.results.forEach((result, i) => {
           if (result && !isTranslationDisabledForLang(result.originalLanguage)) {
             const originalIndex = translationBatch[i].index;
-            injectTranslation(doc, linesData[originalIndex].lyricElement, result.translatedText, targetTranslationLang);
-            recordLyricDecoration(originalIndex, {
-              translation: result.translatedText,
-              translationLanguage: targetTranslationLang,
-            });
+            const originalText = translationBatch[i].text;
+            if (!isSameText(result.translatedText, originalText)) {
+              injectTranslation(doc, linesData[originalIndex].lyricElement, result.translatedText, targetTranslationLang);
+              recordLyricDecoration(originalIndex, {
+                translation: result.translatedText,
+                translationLanguage: targetTranslationLang,
+              });
+            }
           }
         });
         lyricsElementAdded();
