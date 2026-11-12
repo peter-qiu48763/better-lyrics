@@ -907,6 +907,18 @@
     "message": "BiniLyrics",
     "description": "BiniLyrics provider name"
   },
+  "options_provider_spicylyrics": {
+    "message": "Spicy Lyrics",
+    "description": "Spicy Lyrics provider name"
+  },
+  "lyrics_syncedBy": {
+    "message": "同步者",
+    "description": "Label in the lyrics footer and karaoke end card, before the name of the person who made the timed lyrics"
+  },
+  "lyrics_syncedAndUploadedBy": {
+    "message": "同步與上傳者",
+    "description": "Label in the lyrics footer and karaoke end card, before the name of one person who both made and uploaded the timed lyrics"
+  },
   "options_syncType_syllable": {
     "message": "音節",
     "description": "Syllable sync type label"
@@ -2348,6 +2360,14 @@
   "unison_isrcHintLinkText": {
     "message": "ISRC 查詢工具",
     "description": "Link text for ISRC finder"
+  },
+  "unison_detectedFromLyrics": {
+    "message": "歌詞偵測為",
+    "description": "Shown under a Unison form field when the pasted lyrics file carries a different value for it, followed by that value and a Use button"
+  },
+  "unison_detectedUse": {
+    "message": "使用",
+    "description": "Button that copies the value found in the lyrics file into the form field above it"
   },
   "unison_feedTabsLabel": {
     "message": "歌詞清單",
