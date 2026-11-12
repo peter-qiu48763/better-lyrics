@@ -444,8 +444,7 @@ export async function clearSongCache(videoId: string): Promise<void> {
     const result = await chrome.storage.local.get(null);
     const songKeys = Object.keys(result).filter(
       key =>
-        (key.startsWith(prefix) &&
-          !PROTECTED_STORAGE_KEYS.includes(key as (typeof PROTECTED_STORAGE_KEYS)[number])) ||
+        (key.startsWith(prefix) && !PROTECTED_STORAGE_KEYS.includes(key as (typeof PROTECTED_STORAGE_KEYS)[number])) ||
         (isTranslationCacheKey(key) && key.includes(geminiSegment))
     );
     await chrome.storage.local.remove(songKeys);

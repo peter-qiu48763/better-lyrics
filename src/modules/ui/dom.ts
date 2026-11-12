@@ -1884,4 +1884,3 @@ export function updateTranslationSource(source: string | null): void {
     capsule.textContent = `${t("lyrics_translationSource")}${source}`;
   }
 }
-
