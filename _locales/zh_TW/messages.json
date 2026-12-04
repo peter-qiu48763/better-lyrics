@@ -1645,6 +1645,22 @@
     "message": "找不到此歌曲的歌詞",
     "description": "Message when no lyrics are available"
   },
+  "lyrics_rendererUnavailable": {
+    "message": "歌詞顯示需要硬體加速",
+    "description": "Shown in place of the lyrics when the browser cannot draw them because WebGL2 (usually hardware acceleration) is turned off"
+  },
+  "lyrics_rendererUnavailableHintChromium": {
+    "message": "Better Lyrics 需要使用顯示卡繪製歌詞，但目前瀏覽器未允許使用。請前往「設定 → 系統」開啟「在可用時使用圖形加速功能」，然後重新啟動瀏覽器。",
+    "description": "Hint under lyrics_rendererUnavailable in Chrome and other Chromium browsers. The quoted setting name is Chrome's own English label"
+  },
+  "lyrics_rendererUnavailableHintEdge": {
+    "message": "Better Lyrics 需要使用顯示卡繪製歌詞，但目前 Edge 未允許使用。請前往「設定 → 系統與效能」開啟「在可用時使用圖形加速功能」，然後重新啟動 Edge。",
+    "description": "Hint under lyrics_rendererUnavailable in Microsoft Edge. The quoted setting name is Edge's own English label"
+  },
+  "lyrics_rendererUnavailableHintFirefox": {
+    "message": "Better Lyrics 需要使用顯示卡繪製歌詞，但目前 Firefox 未允許使用。請前往「設定 → 一般 → 效能」，取消勾選「使用推薦的效能設定」，勾選「在可用時使用硬體加速」，然後重新啟動 Firefox。",
+    "description": "Hint under lyrics_rendererUnavailable in Firefox. The quoted setting names are Firefox's own English labels"
+  },
   "lyrics_resumeAutoscroll": {
     "message": "恢復自動滾動",
     "description": "Resume Autoscroll button label"
@@ -2034,6 +2050,52 @@
   "unison_title": {
     "message": "Unison",
     "description": "Unison branding title"
+  },
+  "unison_credit_one": {
+    "message": "感謝 $FIRST$ 的協助",
+    "description": "Footer credit under the lyrics for one person whose suggested edit went live",
+    "placeholders": {
+      "first": {
+        "content": "$1",
+        "example": "Mirelle"
+      }
+    }
+  },
+  "unison_credit_two": {
+    "message": "感謝 $FIRST$ 與 $SECOND$ 的協助",
+    "description": "Footer credit under the lyrics for two people whose suggested edits went live",
+    "placeholders": {
+      "first": {
+        "content": "$1",
+        "example": "Mirelle"
+      },
+      "second": {
+        "content": "$2",
+        "example": "Cass"
+      }
+    }
+  },
+  "unison_credit_many": {
+    "message": "感謝 $FIRST$、$SECOND$ 及另外 $COUNT$ 位的協助",
+    "description": "Footer credit for three or more people whose suggested edits went live; COUNT is how many are not named",
+    "placeholders": {
+      "first": {
+        "content": "$1",
+        "example": "Mirelle"
+      },
+      "second": {
+        "content": "$2",
+        "example": "Cass"
+      },
+      "count": {
+        "content": "$3",
+        "example": "3"
+      }
+    }
+  },
+  "unison_credit_title": {
+    "message": "協力貢獻者",
+    "description": "Heading of the list of people whose suggested edits went live, opened from the footer credit"
   },
   "unison_subtitle": {
     "message": "社群歌詞",
